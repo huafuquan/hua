@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 
 DATA = {
+ 'hua.insulationhelper': ('Insulation Helper', '1.0.0+vendor100.fix4', 'Insulation Helper fix4，RootHide arm64e；依赖原版 Insulation >= 1.0.0。原插件文件不改动。', '发布用户已验收“可以了”的 fix4 原始交付 deb；未重新编译、未重包、未修改包内版本。此次仅软件源发布，未新增设备安装或测试。'),
+ 'hua': ('SwapTuning', '2.6.7', '独立的目标门禁原生 swap 控制器；RootHide，安装时服务默认关闭。沿用 2.6.6 的设备/内核门禁和兼容范围。', '2.6.7 修复首页回收策略右侧已保存选项显示。发布真实 Mac 构建的既有原始交付 deb，不重新编译或重包。保留既有签名流程及默认 codesign designated Requirement 警告；未新增真机安装或验收。'),
  'com.lpmrefreshunlock.candidate': ('LPMRefreshUnlock', '0.2.2', '省电模式下的显示刷新率限制解除插件。iOS 16.2+，RootHide arm64e。仅保留显示相关方法的最小 Hook，不含诊断面板。', '基于用户确认有效的 0.2.1，移除诊断面板，保留最小功能。发布原始 0.2.2 安装包，未修改版本、标识或二进制；本次发布不代表新增真机验收。'),
  'com.hua.topgauge': ('TopGauge', '1.8.18.1', '横竖屏悬浮监测窗，支持 CPU 使用率、SpringBoard 内存占用等指标的显隐与排序。\n\n可自定义小窗外观，支持拖动和长按固定。', '保留小窗外观设置，移除双击大窗及其专属设置；合并重复滑条创建和布局代码。插件与设置组件改为仅 arm64e。'),
  'com.hua.jikan': ('Jikan', '1.1.23.1', '充电信息胶囊：显示预计充满时间、电量、电流、温度、功率等信息，并保留音乐相关功能。\n\n充电预估使用简易算法，并考虑温度与无线充电修正。', '清理不再使用的电源辅助服务、启动配置、专用协议及维护脚本；移除成功操作的开发诊断与无引用本地化文本，保留失败反馈。沿用 1.1.22 的充电预估算法。'),
@@ -11,6 +13,8 @@ DATA = {
  'com.hua.wetypecleansix.hidebuttons': ('WeTypeCleanSix（隐藏地球听写）', '0.2.0.5+buttons1', '在 0.2.0.5 基础上隐藏键盘 Dock 左侧地球、右侧听写按钮，保留中央六按钮与底部高度。RootHide arm64e，iOS 15+。\n\n独立包标识 com.hua.wetypecleansix.hidebuttons，不作为原版自动升级。与原版共享安装文件路径，仅可二选一，不能同时安装。\n\n已知问题：本版顶部居中也存在已报告的“边写边译”兼容问题，本次未修复。未新增真机验收。\n\n[精确源码与发布校验](https://huafuquan.github.io/hua/resources/wetypecleansix/)', '发布历史 Mac 构建的 0.2.0.5+buttons1 原始业务载荷。仅改 Package、Name，并添加与原版的双向 Conflicts/Replaces；不设置 Provides。保留 data.tar.lzma 原字节、脚本、权限与所有权，不重新编译。\n\n源码保留原构建时 Package/Name，发布差异单列，不把源码归档冒充已改名的构建工程。'),
  'com.hua.systemboxappearanceaddon': ('SystemBox Appearance Addon', '0.3.4.1', 'SystemBox 外观配套扩展，支持深浅图标切换、菜单操作和图标缓存批量刷新，保留配置迁移及文件夹图标叠层转场保护。\n\n适配记录指向 SystemBox 1.5-8end。', '改为仅 arm64e，继续采用单 dylib；清理无用集合、计数器、函数指针和冗余数据，复用同次配置读取。原有功能及初始化顺序保留。\n\n本版本尚无真机视觉验收记录。'),
 }
+_old_sc = DATA['com.hua.screencorehelper']
+DATA['com.hua.screencorehelper'] = ('ScreenCore Helper', '0.8.0+insulation100.fix2', 'ScreenCore Helper f2（0.8.0+insulation100.fix2），RootHide arm64e。依赖 mobilesubstrate、preferenceloader；推荐原版 Insulation >= 1.0.0。', '发布指定 f2 原始交付 deb；未重新编译、重包或改版本。此次仅软件源发布，未新增设备安装或测试。\n\n### ' + _old_sc[1] + '（历史记录）\n\n' + _old_sc[3])
 BASE = 'https://huafuquan.github.io/hua/depictions/'
 root = Path('public')
 out = root / 'depictions'
@@ -18,7 +22,7 @@ out.mkdir(parents=True, exist_ok=True)
 for package, (name, version, description, changes) in DATA.items():
     def tab(title, text):
         return {'tabname': title, 'class': 'DepictionStackView', 'views': [{'class': 'DepictionMarkdownView', 'markdown': text, 'useSpacing': True}]}
-    depiction = {'class': 'DepictionTabView', 'tabs': [tab('详情', description), tab('更新日志', '### ' + version + ('\n\n' if package in ('com.lpmrefreshunlock.candidate', 'com.hua.screencorehelper', 'com.hua.wetypecleansix', 'com.hua.wetypecleansix.hidebuttons') else '\n\n修复软件包目录权限，恢复原始归档的权限、所有权和链接。插件功能与二进制不变。\n\n') + changes)]}
+    depiction = {'class': 'DepictionTabView', 'tabs': [tab('详情', description), tab('更新日志', '### ' + version + ('\n\n' if package in ('hua', 'hua.insulationhelper', 'com.lpmrefreshunlock.candidate', 'com.hua.screencorehelper', 'com.hua.wetypecleansix', 'com.hua.wetypecleansix.hidebuttons') else '\n\n修复软件包目录权限，恢复原始归档的权限、所有权和链接。插件功能与二进制不变。\n\n') + changes)]}
     (out / (package + '.json')).write_text(json.dumps(depiction, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 path = root / 'Packages'
 paragraphs = path.read_text(encoding='utf-8').strip().split('\n\n')
