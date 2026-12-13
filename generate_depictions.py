@@ -15,6 +15,8 @@ DATA = {
 }
 _old_sc = DATA['com.hua.screencorehelper']
 DATA['com.hua.screencorehelper'] = ('ScreenCore Helper', '0.8.0+insulation100.fix2', 'ScreenCore Helper f2（0.8.0+insulation100.fix2），RootHide arm64e。依赖 mobilesubstrate、preferenceloader；推荐原版 Insulation >= 1.0.0。', '发布指定 f2 原始交付 deb；未重新编译、重包或改版本。此次仅软件源发布，未新增设备安装或测试。\n\n### ' + _old_sc[1] + '（历史记录）\n\n' + _old_sc[3])
+_old_sc_f2 = DATA['com.hua.screencorehelper']
+DATA['com.hua.screencorehelper'] = ('ScreenCore Helper', '0.8.0+insulation100.fix3', 'ScreenCore Helper f3（0.8.0+insulation100.fix3），PV 联动前保留原版，RootHide arm64e。依赖 mobilesubstrate、preferenceloader；推荐原版 Insulation >= 1.0.0。', '发布已验证的 fix3 原始交付 deb，非 ScreenCore PV Helper 联动版；未重新编译、重包或修改源码。此次仅软件源发布，未新增设备安装或测试。\n\n### ' + _old_sc_f2[1] + '（历史记录）\n\n' + _old_sc_f2[3])
 BASE = 'https://huafuquan.github.io/hua/depictions/'
 root = Path('public')
 out = root / 'depictions'
