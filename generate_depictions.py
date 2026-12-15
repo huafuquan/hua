@@ -17,6 +17,7 @@ _old_sc = DATA['com.hua.screencorehelper']
 DATA['com.hua.screencorehelper'] = ('ScreenCore Helper', '0.8.0+insulation100.fix2', 'ScreenCore Helper f2（0.8.0+insulation100.fix2），RootHide arm64e。依赖 mobilesubstrate、preferenceloader；推荐原版 Insulation >= 1.0.0。', '发布指定 f2 原始交付 deb；未重新编译、重包或改版本。此次仅软件源发布，未新增设备安装或测试。\n\n### ' + _old_sc[1] + '（历史记录）\n\n' + _old_sc[3])
 _old_sc_f2 = DATA['com.hua.screencorehelper']
 DATA['com.hua.screencorehelper'] = ('ScreenCore Helper', '0.8.0+insulation100.fix3', 'ScreenCore Helper f3（0.8.0+insulation100.fix3），PV 联动前保留原版，RootHide arm64e。依赖 mobilesubstrate、preferenceloader；推荐原版 Insulation >= 1.0.0。', '发布已验证的 fix3 原始交付 deb，非 ScreenCore PV Helper 联动版；未重新编译、重包或修改源码。此次仅软件源发布，未新增设备安装或测试。\n\n### ' + _old_sc_f2[1] + '（历史记录）\n\n' + _old_sc_f2[3])
+DATA['com.hua.screencorepvhelper'] = ('ScreenCore PV Helper', '0.8.0+insulation100.link4', 'ScreenCore PV Helper L4 正式基线，RootHide arm64e。此为独立助手，不含 PV 本体；与旧 ScreenCore Helper 不可共装。依赖 mobilesubstrate、preferenceloader；推荐 Insulation >= 1.0.0。', '发布已交付的 L4 原始 deb。长按时长可点按编辑，范围 0.1–2 秒；取消不写入。通知与 URL 自动同步未实现，仍须在原插件面板手动设置。本次仅发布到软件源，未安装或新增真机测试。')
 BASE = 'https://huafuquan.github.io/hua/depictions/'
 root = Path('public')
 out = root / 'depictions'
@@ -24,7 +25,7 @@ out.mkdir(parents=True, exist_ok=True)
 for package, (name, version, description, changes) in DATA.items():
     def tab(title, text):
         return {'tabname': title, 'class': 'DepictionStackView', 'views': [{'class': 'DepictionMarkdownView', 'markdown': text, 'useSpacing': True}]}
-    depiction = {'class': 'DepictionTabView', 'tabs': [tab('详情', description), tab('更新日志', '### ' + version + ('\n\n' if package in ('hua', 'hua.insulationhelper', 'com.lpmrefreshunlock.candidate', 'com.hua.screencorehelper', 'com.hua.wetypecleansix', 'com.hua.wetypecleansix.hidebuttons') else '\n\n修复软件包目录权限，恢复原始归档的权限、所有权和链接。插件功能与二进制不变。\n\n') + changes)]}
+    depiction = {'class': 'DepictionTabView', 'tabs': [tab('详情', description), tab('更新日志', '### ' + version + ('\n\n' if package in ('hua', 'hua.insulationhelper', 'com.lpmrefreshunlock.candidate', 'com.hua.screencorehelper', 'com.hua.screencorepvhelper', 'com.hua.wetypecleansix', 'com.hua.wetypecleansix.hidebuttons') else '\n\n修复软件包目录权限，恢复原始归档的权限、所有权和链接。插件功能与二进制不变。\n\n') + changes)]}
     (out / (package + '.json')).write_text(json.dumps(depiction, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 path = root / 'Packages'
 paragraphs = path.read_text(encoding='utf-8').strip().split('\n\n')
